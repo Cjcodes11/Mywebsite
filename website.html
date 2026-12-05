@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caleb Abreu — Cybersecurity Portfolio</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+    --bg: #06060a;
+    --surface: #0c1014;
+    --border: #1c242c;
+    --text: #f1f4f6;
+    --muted: #9aa6b0;
+    --accent: #5eead4;
+    --radius: 12px;
+    --sans: "Inter", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.65; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+section, article { scroll-margin-top: 90px; }
+
+.wrap, header, main, footer { padding-inline: max(20px, calc((100% - 1040px) / 2)); }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 16px; z-index: 20; background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 8px; }
+
+/* Header */
+header {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+    padding-block: 14px;
+    background: rgba(6, 6, 10, .85);
+    backdrop-filter: blur(10px);
+}
+.logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.logo svg { width: 18px; height: 18px; }
+.logo span { color: var(--accent); }
+header nav ul { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; }
+header nav a { display: block; padding: 6px 14px; border-radius: 999px; font-size: .85rem; color: var(--muted); }
+header nav a:hover { background: var(--border); color: var(--text); }
+header nav a.resume { background: var(--text); color: var(--bg); font-weight: 500; }
+
+/* Type */
+h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.1; letter-spacing: -.02em; }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2rem); letter-spacing: -.01em; margin-bottom: 16px; }
+h3 { font-size: 1.1rem; line-height: 1.35; }
+p { color: var(--muted); }
+p + p { margin-top: 14px; }
+.mono { font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.lead { font-size: 1.1rem; margin-top: 18px; max-width: 58ch; }
+
+/* Buttons */
+.btn { display: inline-block; padding: 10px 20px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: .9rem; font-weight: 500; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+/* Home */
+.block { padding-block: 72px; border-top: 1px solid var(--border); }
+.hero { padding-block: 110px 90px; }
+.hero .mono { color: var(--accent); margin-bottom: 14px; }
+
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+a.card { transition: transform .2s, border-color .2s; }
+a.card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.card h3 { margin: 6px 0 8px; }
+.card p { font-size: .92rem; }
+
+/* Image placeholders */
+.ph {
+    display: grid; place-items: center;
+    width: 100%; aspect-ratio: 16 / 9;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    background: radial-gradient(circle at 80% 0%, #1b2a33, var(--surface) 55%);
+    font-family: var(--mono); font-size: .75rem; color: var(--muted);
+}
+.ph.square { aspect-ratio: 1; }
+img.ph { display: block; object-fit: cover; }
+.card .ph { margin-bottom: 16px; }
+
+/* Case study */
+.case-head { padding-block: 56px 0; }
+.back { display: inline-block; color: var(--muted); font-size: .85rem; margin-bottom: 24px; }
+.meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-block: 28px 24px; }
+.meta div { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+.meta dd { font-size: .9rem; }
+
+.case-body { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 48px; padding-block: 72px; }
+.toc { position: sticky; top: 90px; align-self: start; border-left: 1px solid var(--border); }
+.toc a { display: block; padding: 6px 12px; font-size: .85rem; color: var(--muted); }
+.toc a:hover { color: var(--text); box-shadow: inset 2px 0 var(--accent); }
+.case-body section { margin-bottom: 64px; }
+.case-body .btn { margin-top: 20px; }
+
+.steps { counter-reset: step; display: grid; gap: 10px; margin-block: 20px 14px; }
+.steps li { counter-increment: step; position: relative; padding: 16px 18px 16px 58px; }
+.steps li::before {
+    content: counter(step); position: absolute; left: 18px; top: 18px;
+    width: 26px; height: 26px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--border); color: var(--accent); font: .75rem var(--mono);
+}
+.steps h3 { font-size: .95rem; margin: 0 0 4px; }
+
+.photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 10px; }
+figcaption { margin-top: 8px; font-size: .8rem; color: var(--muted); }
+
+.next { display: block; padding: 24px; }
+.next h2 { max-width: 18ch; margin-block: 6px 16px; }
+
+/* Footer */
+footer { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding-block: 28px; border-top: 1px solid var(--border); }
+footer ul { display: flex; gap: 20px; font-size: .85rem; color: var(--muted); }
+footer a:hover { color: var(--accent); }
+
+@media (max-width: 760px) {
+    header { position: static; }
+    .meta { grid-template-columns: repeat(2, 1fr); }
+    .case-body { grid-template-columns: 1fr; padding-block: 48px; }
+    .toc { display: none; }
+    .photos { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    a.card { transition: none; }
+}
+.next h2 { max-width: 24ch; line-height: 1.2; }
+
+.case { border-top: 1px solid var(--border); scroll-margin-top: 90px; }
+.case-head h2 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a href="#home" class="logo" aria-label="Caleb Abreu, home"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.400 9.400 8 11 4.600-1.600 8-6 8-11V5z"/></svg> <b>caleb<span>_</span></b></a>
+  <nav aria-label="Primary navigation"><ul><li><a href="#projects">Work</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li><li><a class="resume" href="#resume">Resume</a></li></ul></nav>
+</header>
+<main id="main">
+<section id="home" class="hero" aria-labelledby="home-heading">
+  <p class="mono">&gt; cybersecurity portfolio</p>
+  <h1 id="home-heading">Hi, I'm Caleb Abreu.</h1>
+  <p class="lead">Graphic Information Technology student at Arizona State University, building toward a career in cybersecurity.</p>
+  <div class="actions"><a class="btn primary" href="#projects">View my work</a><a class="btn" href="#contact">Contact me</a></div>
+</section>
+<section id="about" class="block" aria-labelledby="about-heading">
+  <h2 id="about-heading">About</h2>
+  <p class="lead">I bring web development and UX design coursework to security work, along with public speaking practice from Toastmasters and customer service experience.</p>
+</section>
+<section id="projects" class="block" aria-labelledby="projects-heading">
+  <h2 id="projects-heading">Projects</h2>
+  <div class="grid"><a class="card" href="#siem"><div class="ph"><img src="Screenshot 2026-11-13 at 8.29.28 PM.png" width="120" height="120"></div><span class="mono">AI, Log analysis, Dashboards</span><h3>System Hardening AI Agent</h3><p>Pulling scattered security logs into one view so an analyst can spot threats fast.</p></a><a class="card" href="#net"><div class="ph"><img src="Screenshot 2026-11-13 at 8.03.41 PM.png" width="120" height="120"></div><span class="mono">Python</span><h3>Network Traffic Analysis Python using Socket</h3><p>Using Python's Socket Library, I analyzed an endpoint between two devices, using IPv4 and a TCP connection.</p></a><a class="card" href="#linux"><div class="ph">Project image</div><span class="mono">Kali Linux</span><h3>Linux Auditing</h3><p>Using Kali Linux, I ran an audit and identified system vulnerabilities within my network.</p></a></div>
+</section>
+<div class="case" id="siem">
+<div class="case-head">
+  <a class="back" href="#projects">&larr; All case studies</a>
+  <h2>System Hardening AI Agent</h2><p class="lead">Pulling scattered security logs into one view so an analyst can spot threats fast.</p>
+  <dl class="meta"><div><dt class="mono">Role</dt><dd>Solo project</dd></div><div><dt class="mono">Tools</dt><dd>SIEM, Log analysis, Dashboards</dd></div><div><dt class="mono">Timeline</dt><dd>2-4 Days</dd></div><div><dt class="mono">Course</dt><dd>Add course</dd></div></dl>
+  <img src="Screenshot 2026-11-13 at 8.29.28 PM.png" height="700", width="1040"></src></div>
+</div>
+<div class="case-body">
+  <nav class="toc" aria-label="On this page"><ul><li><a href="#siem-objective">Objective</a></li><li><a href="#siem-synopsis">Synopsis</a></li><li><a href="#siem-process">Process</a></li><li><a href="#siem-results">Results</a></li></ul></nav>
+  <article>
+    <section id="siem-objective"><h2>Objective</h2><p>This System AI Agent audits the network you're using, enables the user to toggle on or off permissions for advanced security, and includes options like: "Choose a Hardening Action" to further harden your system.</p></section>
+    <section id="siem-synopsis"><h2>Synopsis</h2><p>The setup is straightforward. An AI agent scans your network and examines ports. If it discovers open ports, it will suggest the best system hardening practices for them. By choosing a hardening option, you can either decrease or increase the risk level. As a user commmanding the AI agent, your job is to understand Ubuntu commands to ensure ports remain closed and aren't accidentally being exposed without your consent or knowledge. For example, there may be a remote backdoor where attackers have been carrying out malicious payloads without your knowledge. By denying RDP ports, you may shut access to undercover attacks.</p></section>
+    <section id="siem-process"><h2>Process</h2><ol class="steps"><li class="card"><h3>Ideation</h3><p>I wanted to create a Systems Hardening AI agent to teach me Linux & the best system hardening practices to apply to a network</p></li><li class="card"><h3>Prompting</h3><p>Prompting is a process. To achieve the best Agent, I needed to brainstorm the best prompts to feed it. After much revisation, I finally created an agent that simulates a real terminal and suggests best hardening practices.</p></li><li class="card"><h3>Application</h3><p>This agent continues to sharpen my skills in Cybersecurity. It has helped me identify risks within my own network and ways to harden systems. Though not perfect, it has introduced me to the Common Vulnerabilities Scoring System, which rates vulnerabilities on a scale of 1-10. I continue to use it for educational purposes as I step into Cybersecurity.</p></li></ol>
+    <section id="siem-results"><h2>Results</h2><p>What I built. What I learned.</p><a class="btn" href="https://github.com/Cjcodes11">View on GitHub</a></section>
+    <a class="card next" href="#net"><span class="mono">Next case study</span><h2>Network Traffic Analysis with Python & Socket</h2><span class="btn primary">Read &rarr;</span></a>
+  </article>
+</div>
+</div>
+<div class="case" id="net">
+<div class="case-head">
+  <a class="back" href="#projects">&larr; All case studies</a>
+  <h2>Network Traffic Analysis with Python and Socket</h2><p class="lead">Using Python, I analyzed the network for open or closed port numbers</p>
+  <dl class="meta"><div><dt class="mono">Role</dt><dd>Solo project</dd></div><div><dt class="mono">Tools</dt><dd>Python</dd></div><div><dt class="mono">Timeline</dt><dd>1 week</dd></div><div><dt class="mono">Course</dt><dd>Add course</dd></div></dl>
+  <img src="Screenshot 2026-12-04 at 5.20.57 PM.png" height="700", width="1040"></src></div>
+</div>
+<div class="case-body">
+  <nav class="toc" aria-label="On this page"><ul><li><a href="#net-objective">Objective</a></li><li><a href="#net-synopsis">Synopsis</a></li><li><a href="#net-process">Process</a></li><li><a href="#net-results">Results</a></li></ul></nav>
+  <article>
+    <section id="net-objective"><h2>Objective</h2><p>Devices communicate regularly with eachother on networks. Sockets are software endpoints that enable devices to send and recieve data. Python showcases the Socket Library, and how it makes these connections possible</p></section>
+    <section id="net-synopsis"><h2>Synopsis</h2><p>Going into the project, I knew the basics of python. I know how variables work, what for loops and while loops do to operate, if and else statements, and the ways users can store items in lists. I already had the basics down, but learning sockets and scriptwriting was foreign to me. I spent 1 week learning what sockets do and how your OS manages them. From watching videos and immersing myself into software endpoints, it finally clicked, and I got to work in Python.</p></section>
+    <section id="net-process"><h2>Process</h2><ol class="steps"><li class="card"><h3>Ideation</h3><p>I wanted to create a Socket Using Python to set up a conversation between two devices</p></li><li class="card"><h3>Preparation</h3><p>I brushed up on Python Knowledge, learned why sockets are important, and practiced script writing</p></li><li class="card"><h3>Application</h3><p>Using what I learned, I put my socket knowledge to the test and created a python script that shows two devices communicating on a network.</p></li></ol>
+    <section id="net-results"><h2>Results</h2><p>What I built. What I learned.</p><a class="btn" href="https://github.com/Cjcodes11">View on GitHub</a></section>
+    <a class="card next" href="#siem"><span class="mono">Next case study</span><h2>AI System Hardening Agent</h2><span class="btn primary">Read &rarr;</span></a>
+  </article>
+</div>
+</div>
+<div class="case" id="linux">
+<div class="case-head">
+  <a class="back" href="#projects">&larr; All case studies</a>
+  <h2>Linux Auditing</h2><p class="lead">Using Kali Linux, I ran an audit and identified system vulnerabilities within my network.</p>
+  <dl class="meta"><div><dt class="mono">Role</dt><dd>Solo project</dd></div><div><dt class="mono">Tools</dt><dd>Kali Linux</dd></div><div><dt class="mono">Timeline</dt><dd>Add timeline</dd></div><div><dt class="mono">Course</dt><dd>Add course</dd></div></dl>
+  <img src="Screenshot 2026-12-04 at 5.02.12 PM.png" height="700", width="800"></src></div>
+</div>
+<div class="case-body">
+  <nav class="toc" aria-label="On this page"><ul><li><a href="#linux-objective">Objective</a></li><li><a href="#linux-synopsis">Synopsis</a></li><li><a href="#linux-process">Process</a></li><li><a href="#linux-results">Results</a></li></ul></nav>
+  <article>
+    <section id="linux-objective"><h2>Objective</h2><p>The objective was to use a powerful auditing tool to detect my own system for vulnerabilities, warning signs, and bugs. This was achieved successfully using a unique, virtual OS apart from my main OS.</p></section>
+    <section id="linux-synopsis"><h2>Synopsis</h2><p>I downloaded my very first Virtual Machine and created a virtual environment. I checked the Linux terminal for updates to determine whether or not it needed to be installed. Once this process was done, I became familiar with the basics of the Kali Linux Terminal. I then proceeded to Install Lynis and perform auditing commands to ensure my system is up-to date, secure, and stable.</p></section>
+    <section id="linux-process"><h2>Process</h2><ol class="steps"><li class="card"><h3>Ideation</h3><p>As someone stepping into Governance and Auditing, I wanted to learn how to set up virtual machines and run a full audit of a network</p></li><li class="card"><h3>Preparation</h3><p>I learned about Virtual Machines, the purpose of hypervisors, and how to set them up. After setting up my very own Kali Linux Virtual Sandbox environment, I went into its terminal, and downloaded Lynis, which is an auditing tool that scans for vulnerabilities on a network.</p></li><li class="card"><h3>The Final Test</h3><p>I typed "Sudo Lynis Audit system" into a terminal, and pressed enter. Lines and lines of tests filled the full terminal. At the bottom, I examined my system's risk levels, best harderning practices, and all of the updates or warning signs that needed attention. Here are the results: Hardening Index: 64, Tests performed: 265, and Firewall [v].</p></li></ol>
+    <section id="linux-results"><h2>Results</h2><p>What I built. What I learned.</p><a class="btn" href="https://github.com/Cjcodes11">View on GitHub</a></section>
+    <a class="card next" href="#siem"><span class="mono">Next case study</span><h2>System Hardening AI Agent</h2><span class="btn primary">Read &rarr;</span></a>
+  </article>
+</div>
+</div>
+<section id="skills" class="block" aria-labelledby="skills-heading">
+  <h2 id="skills-heading">Skills</h2>
+  <div class="grid"><div class="card"><h3>Web</h3><p>HTML, CSS, GitHub, VS Code</p></div><div class="card"><h3>Programming</h3><p>Python (foundational)</p></div><div class="card"><h3>Design</h3><p>Figma, UX design</p></div><div class="card"><h3>Security+</h3><p>[In progress...]</p></div></div>
+</section>
+<section id="contact" class="block" aria-labelledby="contact-heading">
+  <h2 id="contact-heading">Contact</h2>
+  <p>Open to cybersecurity opportunities.</p>
+  <div class="actions"><a class="btn primary" href="mailto:you@example.com">Email me</a></div>
+</section>
+</main>
+<footer>
+  <span class="logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.400 9.400 8 11 4.600-1.600 8-6 8-11V5z"/></svg> <b>caleb<span>_</span></b></span>
+  <ul>
+    <li><a href="https://github.com/Cjcodes11">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/YOUR-PROFILE">LinkedIn</a></li>
+    <li><a href="mailto:you@example.com">Email</a></li>
+  </ul>
+  <span class="mono">&copy; 2026 Caleb Abreu</span>
+</footer>
+</body>
+</html>
